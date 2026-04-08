@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriSmart - Future of Farming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <h1 class="logo">Agri<span>Smart</span></h1>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="benefits.html">Benefits</a></li>
+            <li><a href="tech.html">Technology</a></li>
+            <li><a href="schemes.html">Schemes</a></li>
+            <li><a href="market.html">Market Rates</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Welcome to AgriSmart</h1>
+            <p>Empowering Farmers with Technology</p>
+
+            <img src="https://images.unsplash.com/photo-1504279578155-77e3f18c16cf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1974&q=80" alt="Smart agriculture farm with green fields and modern irrigation technology" class="hero-banner-img">
+
+            <div class="agri-insights-bar">
+
+                <div class="insights-header">🚜 Live Agri-Insights</div>
+                <div class="insights-row">
+                    <div class="info-card">
+                        <span class="label">Mandi Status</span>
+                        <span id="market-status" class="value">Checking...</span>
+                    </div>
+                    <div class="info-card">
+                        <span class="label">Current Season</span>
+                        <span id="current-season" class="value">Loading...</span>
+                    </div>
+                    <div class="info-card">
+                        <span class="label">High Demand</span>
+                        <span id="high-demand" class="value" data-high-demand>Onion & Cotton</span>
+                    </div>
+                </div>
+                <div class="ticker-wrap">
+                    <div class="ticker">
+                        ⚡ Live Rates: 🍅 Tomato: <span id="tomato-price">₹40</span>/kg | 🥔 Potato: <span id="potato-price">₹25</span>/kg | 🌾 Wheat: <span id="wheat-price">₹2,100</span>/Quintal | 🌽 Maize: <span id="maize-price">₹1,950</span>/Quintal
+                    </div>
+                </div>
+            </div>
+
+            <a href="portal.html"><button class="btn">Get Started</button></a>
+        </div>
+    </header>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

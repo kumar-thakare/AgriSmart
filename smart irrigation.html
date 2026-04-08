@@ -1,0 +1,117 @@
+to tiltOnly one tuition dishes<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Irrigation | AgriSmart</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; padding: 20px; }
+        .container { max-width: 900px; margin: auto; }
+        
+        .header { text-align: center; margin-bottom: 30px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        
+        .card { background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-top: 5px solid #2e7d32; }
+        .card h3 { color: #2e7d32; margin-bottom: 10px; }
+        .value { font-size: 1.8rem; font-weight: bold; color: #333; }
+        
+        .btn-toggle { background: #2e7d32; color: white; border: none; padding: 12px 25px; border-radius: 50px; cursor: pointer; width: 100%; margin-top: 15px; font-weight: bold; }
+        .btn-toggle:hover { background: #1b5e20; }
+        
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 15px;
+            display: block;
+            opacity: 0.8;
+        }
+    </style>
+
+</head>
+<body>
+
+    <nav class="navbar">
+        <h1 class="logo">Agri<span>Smart</span></h1>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="benefits.html">Benefits</a></li>
+            <li><a href="tech.html">Technology</a></li>
+            <li><a href="schemes.html">Schemes</a></li>
+            <li><a href="market.html">Market Rates</a></li>
+        </ul>
+    </nav>
+
+<div class="container">
+    <div class="header">
+        <h1>Smart Irrigation Dashboard</h1>
+        <p>Optimize water usage for your crops</p>
+    </div>
+
+    <div class="grid">
+        <div class="card">
+            <img src="https://cdn-icons-png.flaticon.com/512/3079/3079325.png" alt="Soil moisture icon" class="card-icon">
+            <h3>Soil Moisture</h3>
+            <p class="value" id="moisture-val">42%</p>
+            <p>Status: <span style="color: #d32f2f;">Needs Water</span></p>
+        </div>
+
+        
+        <div class="card">
+            <img src="https://cdn-icons-png.flaticon.com/512/1163/1163624.png" alt="Weather forecast icon" class="card-icon">
+            <h3>Weather Forecast</h3>
+            <p class="value">32°C</p>
+            <p>Chance of rain: 15%</p>
+        </div>
+
+
+        <div class="card">
+            <img src="https://cdn-icons-png.flaticon.com/512/10427/10427820.png" alt="Water pump control icon" class="card-icon">
+            <h3>Pump Control</h3>
+            <p>Current Status: <b>OFF</b></p>
+            <button class="btn-toggle" onclick="togglePump()">Turn Pump ON</button>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    function togglePump() {
+        const btn = document.querySelector('.btn-toggle');
+        if(btn.innerText === "Turn Pump ON") {
+            btn.innerText = "Turn Pump OFF";
+            btn.style.backgroundColor = "#d32f2f";
+            alert("Irrigation Pump Started!");
+        } else {
+            btn.innerText = "Turn Pump ON";
+            btn.style.backgroundColor = "#2e7d32";
+            alert("Irrigation Pump Stopped.");
+        }
+    }
+
+    function fetchSensorData() {
+        const randomMoisture = Math.floor(Math.random() * (60 - 20 + 1) + 20);
+        
+        const moistureEl = document.getElementById('moisture-val');
+        moistureEl.innerText = randomMoisture + "%";
+        
+        if(randomMoisture < 30) {
+            moistureEl.style.color = "#d32f2f";
+        } else {
+            moistureEl.style.color = "#2e7d32";
+        }
+    }
+
+    setInterval(fetchSensorData, 3000);
+    fetchSensorData();
+</script>
+
+<script src="script.js"></script>
+</body>
+</html>
