@@ -57,23 +57,23 @@ function fetchGlobalLiveData() {
     demandEl && (demandEl.textContent = 'Onion & Cotton');
 }
 
-// Existing market
-function fetchMarketPrices() {
-    const statusEl = document.getElementById('market-status');
-    if (statusEl) {
-        const fallback = {avg: '₹2,450', tomato: '₹45', potato: '₹28', wheat: '₹2,450', maize: '₹1,980'};
-        const proxyUrl = 'https://api.allorigins.win/get?url=' + encodeURIComponent('https://jsonplaceholder.typicode.com/todos/1');
-        fetch(proxyUrl)
-            .then(r => r.json())
-            .then(() => { // Mock prices
-                statusEl.innerHTML = `Avg: ${fallback.avg}/Quintal<br><small>${fallback.tomato}/kg Tomato</small>`;
-                ['tomato-price','potato-price','wheat-price','maize-price'].forEach(id => {
-                    const el = document.getElementById(id);
-                    if (el) el.textContent = fallback[id.match(/tomato|potato/i) ? 'tomato' : 'wheat'].match(/tomato/i) ? fallback.tomato + '/kg' : fallback.wheat + '/Quintal';
-                });
-            })
-            .catch(() => statusEl.innerHTML = fallback.status + '<br><small>Avg: ' + fallback.avg + '/Quintal</small>');
-    }
+// // Existing market
+// function fetchMarketPrices() {
+//     const statusEl = document.getElementById('market-status');
+//     if (statusEl) {
+//         const fallback = {avg: '₹2,450', tomato: '₹45', potato: '₹28', wheat: '₹2,450', maize: '₹1,980'};
+//         const proxyUrl = 'https://api.allorigins.win/get?url=' + encodeURIComponent('https://jsonplaceholder.typicode.com/todos/1');
+//         fetch(proxyUrl)
+//             .then(r => r.json())
+//             .then(() => { // Mock prices
+//                 statusEl.innerHTML = `Avg: ${fallback.avg}/Quintal<br><small>${fallback.tomato}/kg Tomato</small>`;
+//                 ['tomato-price','potato-price','wheat-price','maize-price'].forEach(id => {
+//                     const el = document.getElementById(id);
+//                     if (el) el.textContent = fallback[id.match(/tomato|potato/i) ? 'tomato' : 'wheat'].match(/tomato/i) ? fallback.tomato + '/kg' : fallback.wheat + '/Quintal';
+//                 });
+//             })
+//             .catch(() => statusEl.innerHTML = fallback.status + '<br><small>Avg: ' + fallback.avg + '/Quintal</small>');
+//     }
 
     // Market.html .current-price
     document.querySelectorAll('.current-price').forEach((el, i) => {
